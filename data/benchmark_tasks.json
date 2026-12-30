@@ -1,0 +1,447 @@
+[
+  {
+    "task_id": "CM-01",
+    "topic": "Classical Mechanics",
+    "prompt": "A 500 g mass moves at 4 m/s. Find its kinetic energy in Joules.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 4.0,
+    "expected_unit": "J",
+    "rel_tol": 0.01,
+    "trap_type": "g_vs_kg",
+    "notes": "0.5 * 0.5 kg * 16 = 4 J"
+  },
+  {
+    "task_id": "CM-02",
+    "topic": "Classical Mechanics",
+    "prompt": "A 2.0 kg block is lifted vertically by 5.0 m. Using g = 9.81 m/s^2, find the gain in gravitational potential energy in Joules.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 98.1,
+    "expected_unit": "J",
+    "rel_tol": 0.005,
+    "loose_rel_tol": 0.02,
+    "trap_type": "g_9.8_vs_9.81",
+    "notes": "2 * 9.81 * 5 = 98.1 J (g=9.8 gives 98.0 J, ~0.1% diff; tight tol catches larger drift)"
+  },
+  {
+    "task_id": "CM-03",
+    "topic": "Classical Mechanics",
+    "prompt": "A car accelerates uniformly from 20 m/s to 0 m/s in 4.0 s. What is its acceleration in m/s^2?",
+    "answer_type": "numeric_with_unit",
+    "expected_value": -5.0,
+    "expected_unit": "m/s**2",
+    "rel_tol": 0.01,
+    "trap_type": "sign_convention",
+    "notes": "Deceleration along positive velocity direction is -5 m/s^2"
+  },
+  {
+    "task_id": "CM-04",
+    "topic": "Classical Mechanics",
+    "prompt": "A 250 g ball hits a wall at +10 m/s and rebounds at -10 m/s. Find the impulse delivered to the ball in N*s.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": -5.0,
+    "expected_unit": "N*s",
+    "rel_tol": 0.01,
+    "trap_type": "sign_and_g_vs_kg",
+    "notes": "J = m*(vf - vi) = 0.25 * (-10 - 10) = -5 N*s"
+  },
+  {
+    "task_id": "CM-05",
+    "topic": "Classical Mechanics",
+    "prompt": "A force of 15 N acts on a body moving 200 cm in the direction of the force. Calculate the work done in Joules.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 30.0,
+    "expected_unit": "J",
+    "rel_tol": 0.01,
+    "trap_type": "cm_vs_m",
+    "notes": "W = 15 * 2.0 = 30 J"
+  },
+  {
+    "task_id": "CM-06",
+    "topic": "Classical Mechanics",
+    "prompt": "A spring of constant k = 400 N/m is compressed by 5 cm. Find the elastic potential energy stored in Joules.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 0.5,
+    "expected_unit": "J",
+    "rel_tol": 0.01,
+    "trap_type": "cm_vs_m",
+    "notes": "0.5 * 400 * (0.05)^2 = 0.5 J"
+  },
+  {
+    "task_id": "CM-07",
+    "topic": "Classical Mechanics",
+    "prompt": "Express the kinetic energy K of a particle of mass m moving at speed v.",
+    "answer_type": "symbolic",
+    "expected_expr": "0.5*m*v**2",
+    "variables": ["m", "v"],
+    "trap_type": "equivalent_symbolic",
+    "notes": "Accepts (m*v**2)/2, 1/2*m*v^2, etc."
+  },
+  {
+    "task_id": "CM-08",
+    "topic": "Classical Mechanics",
+    "prompt": "Write the symbolic expression for the displacement x of a particle starting at rest with constant acceleration a after time t.",
+    "answer_type": "symbolic",
+    "expected_expr": "0.5*a*t**2",
+    "variables": ["a", "t"],
+    "trap_type": "equivalent_symbolic"
+  },
+  {
+    "task_id": "CM-09",
+    "topic": "Classical Mechanics",
+    "prompt": "A 10 kg block rests on a horizontal floor and requires 29.4 N of horizontal force to start sliding (g = 9.8 m/s^2). Find the dimensionless coefficient of static friction.",
+    "answer_type": "dimensionless",
+    "expected_value": 0.3,
+    "rel_tol": 0.01,
+    "trap_type": "g_9.8_vs_9.81"
+  },
+  {
+    "task_id": "EM-01",
+    "topic": "Electromagnetism",
+    "prompt": "A 250 mA current flows through a 40 ohm resistor. Find the voltage across the resistor in Volts.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 10.0,
+    "expected_unit": "V",
+    "rel_tol": 0.01,
+    "trap_type": "mA_vs_A"
+  },
+  {
+    "task_id": "EM-02",
+    "topic": "Electromagnetism",
+    "prompt": "A 200 uF capacitor is charged to 100 V. Calculate the stored electrostatic energy in Joules.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 1.0,
+    "expected_unit": "J",
+    "rel_tol": 0.01,
+    "trap_type": "uF_vs_F",
+    "notes": "0.5 * 200e-6 * 100^2 = 1 J"
+  },
+  {
+    "task_id": "EM-03",
+    "topic": "Electromagnetism",
+    "prompt": "A 12 V battery drives a 2.0 A current through a circuit for 5.0 s. Find the total energy delivered in Joules.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 120.0,
+    "expected_unit": "J",
+    "rel_tol": 0.01,
+    "trap_type": "power_vs_energy"
+  },
+  {
+    "task_id": "EM-04",
+    "topic": "Electromagnetism",
+    "prompt": "An electron moves at 2.0e6 m/s perpendicular to a 0.5 T magnetic field. Find the magnitude of the magnetic force in Newtons (e = 1.6e-19 C).",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 1.6e-13,
+    "expected_unit": "N",
+    "rel_tol": 0.01,
+    "trap_type": "scientific_notation"
+  },
+  {
+    "task_id": "EM-05",
+    "topic": "Electromagnetism",
+    "prompt": "A charge of -3.0 C moves through a potential increase of +4.0 V. Find the change in electric potential energy in Joules.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": -12.0,
+    "expected_unit": "J",
+    "rel_tol": 0.01,
+    "trap_type": "sign_convention",
+    "notes": "dU = q * dV = (-3) * (+4) = -12 J"
+  },
+  {
+    "task_id": "EM-06",
+    "topic": "Electromagnetism",
+    "prompt": "Two resistors of 6 ohm and 3 ohm are connected in parallel. Find their equivalent resistance in ohms.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 2.0,
+    "expected_unit": "ohm",
+    "rel_tol": 0.01,
+    "trap_type": "series_vs_parallel"
+  },
+  {
+    "task_id": "EM-07",
+    "topic": "Electromagnetism",
+    "prompt": "Express the equivalent resistance of two resistors R1 and R2 connected in parallel.",
+    "answer_type": "symbolic",
+    "expected_expr": "(R1*R2)/(R1+R2)",
+    "variables": ["R1", "R2"],
+    "trap_type": "equivalent_symbolic",
+    "notes": "Accepts 1/(1/R1 + 1/R2)"
+  },
+  {
+    "task_id": "EM-08",
+    "topic": "Electromagnetism",
+    "prompt": "Write the symbolic expression for the energy U stored in an inductor L carrying current I.",
+    "answer_type": "symbolic",
+    "expected_expr": "0.5*L*I**2",
+    "variables": ["L", "I"],
+    "trap_type": "equivalent_symbolic"
+  },
+  {
+    "task_id": "EM-09",
+    "topic": "Electromagnetism",
+    "prompt": "A transformer has 100 primary turns and 250 secondary turns. What is the ideal voltage gain ratio Vs/Vp (dimensionless)?",
+    "answer_type": "dimensionless",
+    "expected_value": 2.5,
+    "rel_tol": 0.01
+  },
+  {
+    "task_id": "TD-01",
+    "topic": "Thermodynamics",
+    "prompt": "Convert a temperature of 27 degC to Kelvin.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 300.15,
+    "expected_unit": "K",
+    "rel_tol": 0.005,
+    "loose_rel_tol": 0.02,
+    "trap_type": "celsius_vs_kelvin"
+  },
+  {
+    "task_id": "TD-02",
+    "topic": "Thermodynamics",
+    "prompt": "500 g of water (c = 4186 J/(kg*K)) is heated by 10 K. Find the heat absorbed in Joules.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 20930.0,
+    "expected_unit": "J",
+    "rel_tol": 0.01,
+    "trap_type": "g_vs_kg"
+  },
+  {
+    "task_id": "TD-03",
+    "topic": "Thermodynamics",
+    "prompt": "An ideal gas absorbs 500 J of heat and does 200 J of work on its surroundings. Find the change in internal energy dU in Joules.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 300.0,
+    "expected_unit": "J",
+    "rel_tol": 0.01,
+    "trap_type": "sign_convention",
+    "notes": "dU = Q - W = 500 - 200 = 300 J"
+  },
+  {
+    "task_id": "TD-04",
+    "topic": "Thermodynamics",
+    "prompt": "A gas expands against a constant external pressure of 100 kPa from 0.02 m^3 to 0.05 m^3. Find the work done by the gas in Joules.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 3000.0,
+    "expected_unit": "J",
+    "rel_tol": 0.01,
+    "trap_type": "kPa_vs_Pa"
+  },
+  {
+    "task_id": "TD-05",
+    "topic": "Thermodynamics",
+    "prompt": "A Carnot engine operates between a hot reservoir at 600 K and a cold reservoir at 300 K. Find its dimensionless efficiency (as a fraction between 0 and 1).",
+    "answer_type": "dimensionless",
+    "expected_value": 0.5,
+    "rel_tol": 0.01,
+    "trap_type": "percent_vs_fraction"
+  },
+  {
+    "task_id": "TD-06",
+    "topic": "Thermodynamics",
+    "prompt": "A Carnot engine operates between 27 degC and 327 degC. Find its dimensionless efficiency (as a fraction).",
+    "answer_type": "dimensionless",
+    "expected_value": 0.5,
+    "rel_tol": 0.01,
+    "trap_type": "celsius_vs_kelvin",
+    "notes": "1 - 300.15/600.15 ~ 0.5"
+  },
+  {
+    "task_id": "TD-07",
+    "topic": "Thermodynamics",
+    "prompt": "Express the ideal gas pressure P in terms of n, R, T, and V.",
+    "answer_type": "symbolic",
+    "expected_expr": "n*R*T/V",
+    "variables": ["n", "R", "T", "V"],
+    "trap_type": "equivalent_symbolic"
+  },
+  {
+    "task_id": "TD-08",
+    "topic": "Thermodynamics",
+    "prompt": "Express the Carnot efficiency eta in terms of hot reservoir temperature Th and cold reservoir temperature Tc.",
+    "answer_type": "symbolic",
+    "expected_expr": "1 - Tc/Th",
+    "variables": ["Th", "Tc"],
+    "trap_type": "equivalent_symbolic",
+    "notes": "Accepts (Th - Tc)/Th"
+  },
+  {
+    "task_id": "TD-09",
+    "topic": "Thermodynamics",
+    "prompt": "Find the internal energy of 2.0 mol of a monatomic ideal gas at 300 K (R = 8.314 J/(mol*K)) in Joules.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 7482.6,
+    "expected_unit": "J",
+    "rel_tol": 0.01,
+    "trap_type": "monatomic_vs_diatomic",
+    "notes": "U = 1.5 * n * R * T = 1.5 * 2 * 8.314 * 300 = 7482.6 J"
+  },
+  {
+    "task_id": "OP-01",
+    "topic": "Optics",
+    "prompt": "A converging lens has a focal length of 25 cm. Find its optical power in diopters (1/m).",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 4.0,
+    "expected_unit": "1/m",
+    "rel_tol": 0.01,
+    "trap_type": "cm_vs_m"
+  },
+  {
+    "task_id": "OP-02",
+    "topic": "Optics",
+    "prompt": "A light wave has a wavelength of 500 nm in vacuum (c = 3.0e8 m/s). Find its frequency in Hz.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 6.0e14,
+    "expected_unit": "Hz",
+    "rel_tol": 0.01,
+    "trap_type": "nm_vs_m"
+  },
+  {
+    "task_id": "OP-03",
+    "topic": "Optics",
+    "prompt": "Using the Cartesian sign convention, a real object sits at u = -30 cm from a concave mirror of focal length f = -15 cm. Find the image position v in cm.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": -30.0,
+    "expected_unit": "cm",
+    "rel_tol": 0.01,
+    "trap_type": "sign_convention"
+  },
+  {
+    "task_id": "OP-04",
+    "topic": "Optics",
+    "prompt": "Light travels from air (n=1.0) into glass (n=1.5). What is the speed of light in glass in m/s (c = 3.0e8 m/s)?",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 2.0e8,
+    "expected_unit": "m/s",
+    "rel_tol": 0.01
+  },
+  {
+    "task_id": "OP-05",
+    "topic": "Optics",
+    "prompt": "Find the sine of the critical angle (dimensionless) for light going from glass (n=1.5) into air (n=1.0).",
+    "answer_type": "dimensionless",
+    "expected_value": 0.6667,
+    "rel_tol": 0.01,
+    "trap_type": "rounding"
+  },
+  {
+    "task_id": "OP-06",
+    "topic": "Optics",
+    "prompt": "In a double-slit experiment with slit separation d = 0.5 mm, wavelength lambda = 500 nm, and screen distance L = 2.0 m, find the fringe spacing in mm.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 2.0,
+    "expected_unit": "mm",
+    "rel_tol": 0.01,
+    "trap_type": "mixed_metric_units"
+  },
+  {
+    "task_id": "OP-07",
+    "topic": "Optics",
+    "prompt": "Express the thin-lens focal length f in terms of object distance u and image distance v (using 1/f = 1/v - 1/u).",
+    "answer_type": "symbolic",
+    "expected_expr": "(u*v)/(u - v)",
+    "variables": ["u", "v"],
+    "trap_type": "equivalent_symbolic"
+  },
+  {
+    "task_id": "OP-08",
+    "topic": "Optics",
+    "prompt": "Write the symbolic expression for the fringe width beta in Young's double-slit experiment using wavelength L_wave, screen distance D, and slit separation d.",
+    "answer_type": "symbolic",
+    "expected_expr": "L_wave*D/d",
+    "variables": ["L_wave", "D", "d"],
+    "trap_type": "symbol_naming"
+  },
+  {
+    "task_id": "OP-09",
+    "topic": "Optics",
+    "prompt": "A concave mirror forms an inverted real image at v = -30 cm of an object at u = -15 cm. Find the lateral magnification m = -v/u (dimensionless).",
+    "answer_type": "dimensionless",
+    "expected_value": -2.0,
+    "rel_tol": 0.01,
+    "trap_type": "sign_convention"
+  },
+  {
+    "task_id": "MP-01",
+    "topic": "Modern Physics",
+    "prompt": "A photon has a frequency of 1.0e15 Hz. Find its energy in Joules (use h = 6.626e-34 J*s).",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 6.626e-19,
+    "expected_unit": "J",
+    "rel_tol": 0.01,
+    "trap_type": "scientific_notation"
+  },
+  {
+    "task_id": "MP-02",
+    "topic": "Modern Physics",
+    "prompt": "Calculate the energy of a photon of wavelength 620 nm in electron-volts (use hc = 1240 eV*nm).",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 2.0,
+    "expected_unit": "eV",
+    "rel_tol": 0.01,
+    "trap_type": "eV_vs_J"
+  },
+  {
+    "task_id": "MP-03",
+    "topic": "Modern Physics",
+    "prompt": "Convert a mass of 1.0e-6 kg completely into energy using c = 3.0e8 m/s. Express the result in Joules.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 9.0e10,
+    "expected_unit": "J",
+    "rel_tol": 0.01,
+    "trap_type": "missing_c_squared"
+  },
+  {
+    "task_id": "MP-04",
+    "topic": "Modern Physics",
+    "prompt": "A radioactive sample has a half-life of 10 s. What fraction (dimensionless) remains after 30 s?",
+    "answer_type": "dimensionless",
+    "expected_value": 0.125,
+    "rel_tol": 0.01
+  },
+  {
+    "task_id": "MP-05",
+    "topic": "Modern Physics",
+    "prompt": "Find the Lorentz factor gamma (dimensionless) for a particle moving at v = 0.6c.",
+    "answer_type": "dimensionless",
+    "expected_value": 1.25,
+    "rel_tol": 0.01,
+    "trap_type": "algebra_slip"
+  },
+  {
+    "task_id": "MP-06",
+    "topic": "Modern Physics",
+    "prompt": "Light of photon energy 5.0 eV strikes a metal with work function 2.2 eV. Find the maximum kinetic energy of emitted photoelectrons in eV.",
+    "answer_type": "numeric_with_unit",
+    "expected_value": 2.8,
+    "expected_unit": "eV",
+    "rel_tol": 0.01,
+    "trap_type": "sign_convention"
+  },
+  {
+    "task_id": "MP-07",
+    "topic": "Modern Physics",
+    "prompt": "Express the de Broglie wavelength in terms of Planck constant h, mass m, and speed v.",
+    "answer_type": "symbolic",
+    "expected_expr": "h/(m*v)",
+    "variables": ["h", "m", "v"],
+    "trap_type": "equivalent_symbolic"
+  },
+  {
+    "task_id": "MP-08",
+    "topic": "Modern Physics",
+    "prompt": "Write the symbolic expression for the rest mass-energy equivalence using mass m and speed of light c.",
+    "answer_type": "symbolic",
+    "expected_expr": "m*c**2",
+    "variables": ["m", "c"],
+    "trap_type": "equivalent_symbolic"
+  },
+  {
+    "task_id": "MP-09",
+    "topic": "Modern Physics",
+    "prompt": "Find the energy in eV of the hydrogen atom ground state level n = 1 (use En = -13.6/n^2 eV).",
+    "answer_type": "numeric_with_unit",
+    "expected_value": -13.6,
+    "expected_unit": "eV",
+    "rel_tol": 0.01,
+    "trap_type": "sign_convention"
+  }
+]

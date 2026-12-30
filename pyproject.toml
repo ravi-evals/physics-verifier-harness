@@ -1,0 +1,11 @@
+[project]
+name = "physics-verifier-harness"
+version = "0.1.0"
+description = "Deterministic Physics/STEM verifier harness using SymPy, Pint, and Pydantic v2 with a curated multi-topic mini-benchmark."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
